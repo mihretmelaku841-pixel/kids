@@ -1,28 +1,43 @@
+:root {
+    --nav-color: #bde0fe;
+    --accent-color: #b5179e;
+    --heading-color: #7b2cbf;
+    --text-color: #333333;
+    --card-color: #ffffff;
+    --page-color: #ffe5bc;
+    --header-color: #ffc2d1;
+}
 body {
+    *{box-sizing: border-box;}
     font-family: Arial, sans-serif;
-    background-color: #f8da95;
-    color: #212121;
+    line-height: 1.5;
+    background-color: var(--page-color);
+    color: var(--text-color);
     margin: 0;
     padding: 0;
 }
-
-
+h1,h2{
+    font-family: 'poppins', arial, sans-serif;
+}
+h2 {
+    color: var(--heading-color);
+}
 header {
-    background-color: #edc77a;
+    background-color: var(--header-color);
     text-align: center;
     padding: 30px;
 }
 
 header h1 {
-    color: #cc5500;
-    font-size: 36px;
+   font-size: 2.5rem;color: var(--heading-color);
+}
+header p {
+    font-size: 1.125rem;
 }
 
-header p {
-    font-size: 18px;
-}
+
 nav {
-    background-color: #ffcc66;
+    background-color: var(--nav-color);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -34,7 +49,7 @@ nav {
 }
 
 nav a {
-    color: #333333;
+    color: var(--text-color);
     text-decoration: none;
     padding: 10px 15px;
     border-radius: 5px;
@@ -43,40 +58,13 @@ nav a {
 
 nav a:hover,
 nav a:focus {
-    background-color: #cc5500;
+    background-color: var(--accent-color);
     color: white;
-}
-
-main {
-    padding: 25px;
-}
-h2 {
-    color: #339966;
-}
-footer {
-    background-color: #ff9966;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-:root {
-    --nav-color: #f8cf7d;
-    --text-color: #333333;
-    --card-color: #ffffff;
 }
 main {
     max-width: 1000px;
     margin: 0 auto;
     padding: 25px;
-}
-h1,h2{
-    font-family: 'poppins', arial, sans-serif;
-}
-header h1 {
-   font-size: 2.5rem;
-}
-header p {
-    font-size: 1.125rem;
 }
 img {
     max-width: 100%;
@@ -84,7 +72,6 @@ img {
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
-
 .cards {
     display: grid;
     grid-template-columns: 1fr;
@@ -94,17 +81,24 @@ img {
 .card {
     background-color: var(--card-color);
     padding: 20px;
-    border: 1px solid #ffcc66;
+    border: 1px solid var(--nav-color);
     border-radius: 10px;
 }
-
+.table-wrapper {overflow-x: auto;
+    overflow-x: auto;
+}
 table {
     width: 100%;
     border-collapse: collapse;
 }
+caption {
+
+    font-weight: bold;
+    margin-bottom: 10px;
+}
 
 th, td {
-    border: 1px solid #cccccc;
+    border: 1px solid var(--nav-color);
     padding: 12px;
     text-align: left;
 }
@@ -118,7 +112,7 @@ form {
     padding: 20px;
 }
 
-input, textarea, select {
+input:not([type="checkbox"])not([type="radio"]), textarea, select {
     box-sizing: border-box;
     width: 100%;
     padding: 10px;
@@ -126,8 +120,26 @@ input, textarea, select {
     border: 1px solid #999999;
     border-radius: 5px;
     font-size: 1rem;
+button{
+    background-color:var(--accent-color);
+    color:white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
 }
-
+button:hover,button:focus {background-color: var(--accent-color);color: white;}
+  
+}
+footer {
+    background-color: var(--accent-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+footer a { color: white; }
 @media (min-width: 600px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
